@@ -39,7 +39,11 @@ APP_SLOT = fm1pkg_make.APP_SLOT
 LOADER_LOAD = 0x01C0A800
 LOADER_NAME = b"usb_hid_ota.bin"    # the file name the SPL looks for
 DOCKER_IMAGE = os.environ.get("JIELI_DOCKER_IMAGE", "debian:bookworm-slim")
-CFLAGS = ["-Os", "-ffunction-sections", "-fno-builtin", "-Wall", "-Wno-unused-function"]
+# -mcpu=r3 -mfprev1: the AC79's single-precision FPU (as JieLi's SDK and fm1-base build). Without them JieLi's
+# clang turns every float operation into a soft-float call (__mulsf3, __addsf3, ...), and nothing in this link
+# provides those: TOPO (drone_dsp.c, eng_topo.c) is the first float code in the firmware. No double: the FPU is
+# single precision only, and there is no library for double either.
+CFLAGS = ["-Os", "-mcpu=r3", "-mfprev1", "-ffunction-sections", "-fno-builtin", "-Wall", "-Wno-unused-function"]
 LINE = re.compile(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} )+)\s*\t(.*)$")
 
 # SDK files of AC79NN_SDK_V1.2.1_2023-12-13 (the tested version)
