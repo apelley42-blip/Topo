@@ -144,6 +144,7 @@ static void garden_loop_top(uint32_t i)
 static void garden_start(void)                     /* the generative parts in, and the sequencer from step 1 */
 {
     uint32_t i;
+    garden_loop_hook = garden_loop_top;            /* (seq.c: each loop's top, while the garden runs) */
     if (!garden_loaded) {
         undo_depth++;
         for (i = 1; i < NPART; i++)

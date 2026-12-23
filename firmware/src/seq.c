@@ -1401,8 +1401,8 @@ static __attribute__((noinline)) void seq_enter(track_t *t, uint32_t top, uint32
 {
     if (!t->seq_idx) {
         t->cond_loop = (uint8_t)(top || t->cond_loop + 1u >= COND_LOOPS ? 0u : t->cond_loop + 1u);
-        if (!top)
-            garden_loop_top((uint32_t)(t - trk));  /* Topo: the garden's PROB presets move per loop (topo_garden.c) */
+        if (!top && garden_loop_hook)
+            garden_loop_hook((uint32_t)(t - trk));  /* Topo: the garden's PROB presets move per loop (topo_garden.c) */
     }
     rec_hold(t, t->seq_idx, len);
 }
